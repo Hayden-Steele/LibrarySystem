@@ -69,7 +69,12 @@ export async function refreshSession() { // Refreshes the session expire time
 
 
 // Creates the user in the database
-export async function registerUser(username: string, password: string, name: string) {
+export async function registerUser(username: string, password: string, name: string, inviteCode: string) {
+    const code = await prisma.inviteCode.findUnique({ where: { uuid: inviteCode } })
+    if (!code) {
+        throw new Error("No Code")
+    }
+
     const authHash = hashPassword(password)
 
     const user = await prisma.user.create({

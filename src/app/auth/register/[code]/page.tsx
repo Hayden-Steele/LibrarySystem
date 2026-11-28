@@ -1,3 +1,4 @@
+import RegisterForm from "@/components/auth/RegisterForm";
 
 
 
@@ -10,7 +11,7 @@ export default async function NewUserPage({ params }: { params: Promise<{ code: 
 
     return (
         <div>
-            {code}
+            <RegisterForm defaultCode={code} />
         </div>
     )
 }

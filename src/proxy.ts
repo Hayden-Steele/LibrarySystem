@@ -5,8 +5,9 @@ import { getSession } from './auth/auth'
 
 export default async function proxy(request: NextRequest) {
 
-    if (request.url.endsWith("/auth/login") || request.url.endsWith("/auth/new")) { 
-        return NextResponse.next() 
+    const pathname = request.nextUrl.pathname.replace(/\/$/, '')
+    if (pathname === '/auth' || pathname.startsWith('/auth/')) {
+        return NextResponse.next()
     }
 
     const session = await getSession()

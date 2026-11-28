@@ -9,7 +9,7 @@ export default function AuthLayout({
 }>) {
 
     return (
-        <div className="flex justify-center pt-10">
+        <div className="w-screen flex justify-center items-center pt-10">
             {children}
         </div>
     );

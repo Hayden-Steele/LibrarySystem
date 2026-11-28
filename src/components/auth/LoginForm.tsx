@@ -30,7 +30,7 @@ export default function LoginForm() {
 
     return (
         <form action={formAction}>
-            <Card className="w-sm">
+            <Card className="w-xs">
                 <CardContent className="flex flex-col gap-4">
                     <div className="text-muted-foreground text-center text-2xl font-semibold">
                         Login:
